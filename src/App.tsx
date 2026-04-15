@@ -8,6 +8,7 @@ import SourceTrustCard from './components/cards/SourceTrustCard'
 import { course14days } from './data/course14days'
 
 type View = 'learn' | 'daily'
+type Status = '已完成' | '进行中' | '未开始' | '未完成'
 
 function App() {
   const [currentDay, setCurrentDay] = useState(1)
@@ -19,7 +20,7 @@ function App() {
 
   const timelineItems = course14days.map((day) => ({
     day,
-    status: day.day < currentDay ? '已完成' : day.day === currentDay ? '进行中' : '未开始',
+    status: (day.day < currentDay ? '已完成' : day.day === currentDay ? '进行中' : '未开始') as Status,
   }))
 
   const switchers: ReactNode = (
