@@ -1,0 +1,814 @@
+/* ===== Apple Design System - Enhanced ===== */
+:root {
+  /* Primary - Apple Binary Colors */
+  --apple-black: #000000;
+  --apple-gray: #f5f5f7;
+  --apple-near-black: #1d1d1f;
+
+  /* Interactive - Apple Blue */
+  --apple-blue: #0071e3;
+  --apple-link: #0066cc;
+  --apple-link-dark: #2997ff;
+
+  /* Text Colors */
+  --apple-white: #ffffff;
+  --apple-text-primary: #1d1d1f;
+  --apple-text-secondary: rgba(0, 0, 0, 0.8);
+  --apple-text-tertiary: rgba(0, 0, 0, 0.48);
+
+  /* Surface Colors */
+  --apple-surface-dark: #272729;
+  --apple-surface-light: #fafafc;
+
+  /* Shadows */
+  --apple-shadow-card: rgba(0, 0, 0, 0.22) 3px 5px 30px 0px;
+
+  /* Focus */
+  --apple-focus: 2px solid var(--apple-blue);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  color: var(--apple-near-black);
+  background: var(--apple-gray);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Hero Header - Full Width Apple Style ===== */
+.hero-header {
+  width: 100%;
+  background: linear-gradient(180deg, var(--apple-black) 0%, #1a1a1a 100%);
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 113, 227, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0, 113, 227, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-header__content {
+  width: min(1200px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: 64px 40px;
+}
+
+.hero-header__eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--apple-link-dark);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-header__eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--apple-link-dark);
+  border-radius: 1px;
+}
+
+.hero-header h1 {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.32px;
+  color: var(--apple-white);
+  background: linear-gradient(135deg, var(--apple-white) 0%, rgba(255,255,255,0.85) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-header__subtitle {
+  margin: 16px 0 28px;
+  max-width: 56ch;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.hero-header__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: var(--apple-white);
+  font-size: 14px;
+  font-weight: 400;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-chip__icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--apple-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.hero-header__switchers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===== Apple Buttons - Enhanced ===== */
+.switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 980px;
+  background: var(--apple-blue);
+  color: var(--apple-white);
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.35);
+}
+
+.switcher-btn:hover {
+  background: #0077ed;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 113, 227, 0.4);
+}
+
+.switcher-btn:active {
+  transform: translateY(0);
+}
+
+.switcher-btn--secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--apple-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.switcher-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Main Layout ===== */
+main {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+.main-left,
+.main-right {
+  display: grid;
+  gap: 24px;
+}
+
+/* ===== Apple Cards - Enhanced ===== */
+.card {
+  border-radius: 16px;
+  border: none;
+  background: var(--apple-white);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.04);
+  padding: 28px 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.card--dark {
+  background: linear-gradient(145deg, #1d1d1f 0%, #2a2a2e 100%);
+  color: var(--apple-white);
+}
+
+.card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card__head h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--apple-near-black);
+  margin: 0;
+}
+
+.card--dark .card__head h2 {
+  color: var(--apple-white);
+}
+
+.card__tag {
+  color: var(--apple-text-tertiary);
+  font-size: 13px;
+  letter-spacing: -0.1px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.card__objective {
+  margin-bottom: 24px;
+  color: var(--apple-text-secondary);
+  font-size: 17px;
+  line-height: 1.55;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Learn Steps - Interactive ===== */
+.learn-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.learn-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f1f2 100%);
+  color: var(--apple-near-black);
+  padding: 18px 22px;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.learn-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--apple-blue);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.learn-step:hover {
+  background: linear-gradient(135deg, #f0f5ff 0%, #e5ebff 100%);
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(0, 113, 227, 0.12);
+}
+
+.learn-step:hover::before {
+  opacity: 1;
+}
+
+.learn-step--required {
+  background: linear-gradient(135deg, #e8f4ff 0%, #d9eeff 100%);
+  font-weight: 500;
+}
+
+.learn-step__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--apple-blue);
+  color: var(--apple-white);
+  font-size: 16px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.learn-step__content {
+  flex: 1;
+}
+
+.learn-step__title {
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.learn-step__time {
+  font-size: 13px;
+  color: var(--apple-text-tertiary);
+}
+
+/* ===== Timeline - 14 Day Grid ===== */
+.timeline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f5f5f7 0%, #e8e8eb 100%);
+  color: var(--apple-text-secondary);
+  padding: 14px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--apple-blue);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+  background: linear-gradient(135deg, #e8f4ff 0%, #d9eeff 100%);
+  color: var(--apple-blue);
+  transform: translateY(-2px);
+}
+
+.timeline-item:hover::after {
+  transform: scaleX(1);
+}
+
+.timeline-item:active {
+  transform: translateY(0);
+}
+
+.timeline-item--current {
+  background: var(--apple-blue);
+  color: var(--apple-white);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.35);
+}
+
+.timeline-item--current::after {
+  display: none;
+}
+
+.timeline-item--已完成 {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #2e7d32;
+}
+
+.timeline-item--进行中 {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  color: #e65100;
+}
+
+.timeline-item--未开始 {
+  color: var(--apple-text-tertiary);
+}
+
+.timeline-item__day {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.timeline-item__status {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== Lesson Section - Collapsible ===== */
+.lesson-section {
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f1f2 100%);
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.lesson-section__trigger {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--apple-near-black);
+  list-style: none;
+  transition: background 0.2s ease;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+}
+
+.lesson-section__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.lesson-section__trigger:hover {
+  background: rgba(0, 113, 227, 0.05);
+}
+
+.lesson-section__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--apple-blue);
+  color: var(--apple-white);
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.lesson-section__chevron {
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.lesson-section[open] .lesson-section__chevron {
+  transform: rotate(180deg);
+}
+
+.lesson-section__body {
+  padding: 0 22px 22px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.lesson-section[open] .lesson-section__body {
+  padding-top: 20px;
+}
+
+.lesson-section__body p {
+  color: var(--apple-text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.lesson-concept {
+  background: linear-gradient(135deg, #e8f4ff 0%, #d9eeff 100%);
+  padding: 16px 20px;
+  border-radius: 10px;
+  border-left: 3px solid var(--apple-blue);
+  margin-bottom: 20px;
+}
+
+.lesson-concept p {
+  margin: 0;
+  color: var(--apple-near-black);
+  font-weight: 500;
+}
+
+/* ===== Example Box ===== */
+.lesson-example {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.lesson-example h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--apple-near-black);
+}
+
+.lesson-example__prompt,
+.lesson-example__expected {
+  display: grid;
+  gap: 8px;
+}
+
+.lesson-example__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--apple-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.lesson-example__prompt code {
+  display: block;
+  padding: 16px 18px;
+  background: var(--apple-white);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--apple-near-black);
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.lesson-example__expected p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--apple-text-secondary);
+  padding-left: 12px;
+  border-left: 2px solid var(--apple-blue);
+}
+
+/* ===== Pitfalls & Checklist ===== */
+.lesson-pitfalls,
+.lesson-checklist {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.lesson-pitfalls li,
+.lesson-checklist li {
+  font-size: 14px;
+  color: var(--apple-text-secondary);
+  line-height: 1.5;
+  padding-left: 8px;
+}
+
+.lesson-pitfalls {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+  padding: 14px 20px;
+  border-radius: 10px;
+}
+
+.lesson-pitfalls li {
+  color: #c62828;
+}
+
+.lesson-checklist {
+  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+  padding: 14px 20px;
+  border-radius: 10px;
+}
+
+.lesson-checklist li {
+  color: #2e7d32;
+}
+
+/* ===== Quiz ===== */
+.lesson-quiz {
+  background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+  padding: 16px 20px;
+  border-radius: 10px;
+}
+
+.lesson-quiz__question {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f57c00;
+  margin: 0 0 12px;
+}
+
+.lesson-quiz__answer {
+  font-size: 14px;
+  color: #e65100;
+  padding-left: 14px;
+  border-left: 3px solid #f57c00;
+  margin: 0;
+}
+
+/* ===== Card Hint ===== */
+.card__hint {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--apple-text-tertiary);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card__hint::before {
+  content: '✓';
+  color: #34c759;
+  font-weight: 600;
+}
+
+/* ===== Reward Grid ===== */
+.reward-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.reward-block {
+  border: none;
+  border-radius: 12px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f1f2 100%);
+  text-align: center;
+}
+
+.reward-block h3 {
+  margin: 0 0 12px;
+  color: var(--apple-text-tertiary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.reward-block__value {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--apple-blue);
+}
+
+/* ===== Source Links ===== */
+.card--source ul {
+  margin: 0;
+  padding-left: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.card--source li {
+  list-style: none;
+}
+
+.card--source a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--apple-blue);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f1f2 100%);
+  transition: all 0.2s ease;
+}
+
+.card--source a:hover {
+  background: linear-gradient(135deg, #e8f4ff 0%, #d9eeff 100%);
+  transform: translateX(4px);
+}
+
+.card--source a::before {
+  content: '↗';
+  font-size: 14px;
+}
+
+.card--source p {
+  margin: 16px 0 0;
+  color: var(--apple-text-tertiary);
+  font-size: 13px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  main {
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+  }
+
+  .hero-header__content {
+    padding: 48px 32px;
+  }
+}
+
+@media (max-width: 920px) {
+  main {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 32px 0;
+  }
+
+  .hero-header__content {
+    padding: 36px 24px;
+  }
+
+  .hero-header h1 {
+    font-size: clamp(32px, 8vw, 48px);
+  }
+
+  .timeline-list {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .switcher-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-header__content {
+    padding: 28px 20px;
+  }
+
+  .hero-header__chips {
+    flex-direction: column;
+  }
+
+  .hero-chip {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-header__switchers {
+    flex-direction: column;
+  }
+
+  .switcher-btn {
+    width: 100%;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .timeline-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .timeline-item {
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+
+  .learn-step {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+}
